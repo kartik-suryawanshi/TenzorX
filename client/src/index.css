@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-page text-body font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-heading font-sans font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-border rounded-xl shadow-soft transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+  
+  .input {
+    @apply bg-white border border-border text-heading rounded-lg px-4 py-2 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition-all placeholder:text-muted;
+  }
+  
+  .btn-primary {
+    @apply bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-semibold transition-all hover:bg-indigo-700 hover:scale-[1.02] active:scale-[0.98] shadow-sm;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-dark px-6 py-2.5 rounded-lg font-bold transition-all hover:bg-gold-600 hover:scale-[1.02] border border-gold;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-heading px-6 py-2.5 rounded-lg font-semibold border border-border transition-all hover:bg-slate-50 hover:border-slate-300;
+  }
+
+  .number {
+    @apply font-mono;
+  }
+}
+
+/* Animations */
+@keyframes pulse-ring {
+  0% { transform: scale(0.98); opacity: 0.8; }
+  50% { transform: scale(1.01); opacity: 1; }
+  100% { transform: scale(0.98); opacity: 0.8; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-ring 3s infinite ease-in-out;
+}
